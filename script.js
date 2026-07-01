@@ -117,9 +117,9 @@ function parseTranscript(text) {
     for (let line of lines) {
         line = line.trim();
         
-        const codeMatch = line.match(/^([A-Z]{4}\s\d{4})\s+(.+)$/);
+        const codeMatch = line.match(/^([A-Z]{4}\s+\d{4})\s+(.+)$/);
         if (codeMatch) {
-            const code = codeMatch[1];
+            const code = codeMatch[1].replace(/\s+/, ' ');
             const rest = codeMatch[2];
             
             // Match completed: CourseName 2.00 2.00 5 10.000
