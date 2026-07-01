@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UQ WGPA Calculator | Engineering Honours Class Predictor</title>
+    <meta name="description" content="Calculate your University of Queensland (UQ) Engineering Weighted GPA (WGPA). Upload your unofficial transcript to predict your Honours Class instantly.">
+    <meta name="keywords" content="UQ WGPA, UQ engineering honours, UQ honours class calculator, University of Queensland GPA, WGPA calculator">
+    <meta property="og:title" content="UQ WGPA Calculator | Engineering Honours Class Predictor">
+    <meta property="og:description" content="Calculate your UQ Engineering Weighted GPA (WGPA) and predict your Honours Class instantly.">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js for parsing transcripts locally -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <header>
+        <h1>UQ WGPA Calculator</h1>
+        <p class="subtitle">Upload your unofficial transcript to predict your Honours Class</p>
+    </header>
+
+    <!-- Upload View -->
+    <div id="upload-view">
+        <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="application/pdf">
+            <div class="dropzone-icon">📄</div>
+            <div class="dropzone-text" id="upload-text">Drag & Drop your Unofficial Transcript PDF</div>
+            <div class="dropzone-sub">or click to browse. 100% private, everything runs in your browser.</div>
+            <div class="loader" id="loader"></div>
+        </div>
+        <div class="error-msg" id="error-msg"></div>
+
+        <!-- SEO Content -->
+        <div id="seo-content" style="max-width: 800px; margin: 4rem auto 2rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; background: var(--card-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--card-border);">
+            <h2 style="font-size: 1.2rem; color: var(--text-main); margin-bottom: 1rem;">About the UQ WGPA Calculator</h2>
+            <p style="margin-bottom: 1rem;">Welcome to the unofficial <strong>University of Queensland (UQ) WGPA Calculator</strong>, specifically designed for students studying a Bachelor of Engineering (Honours). Calculating your Weighted GPA (WGPA) to determine your final Honours Class can be complicated due to UQ's specific Year Level weighting rules.</p>
+            <p style="margin-bottom: 1rem;">This tool automatically parses your unofficial transcript, applies the correct UQ course code weightings (e.g., Level 4 for 6000-level courses, Level 5 for 7000-level courses), and calculates your exact WGPA.</p>
+            <p><strong>Is it safe?</strong> Yes! This tool is completely serverless. Your unofficial transcript PDF is processed entirely within your web browser, ensuring your private academic data never leaves your computer.</p>
+        </div>
+    </div>
+
+    <!-- Results View -->
+    <div id="results-view">
+        <div class="container">
+            <!-- Results & Predictor Card -->
+            <div class="card">
+                <h2>Your Honours Projection</h2>
+                
+                <div class="wgpa-display">
+                    <div class="wgpa-value" id="wgpa-display">0.000</div>
+                    <div class="wgpa-class" id="class-display">Calculating...</div>
+                </div>
+
+                <div>
+                    <div class="slider-header" style="margin-bottom: 1rem;">
+                        <span class="stat-label">Honours Progress (Max WGPA 7.0)</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                        <div class="progress-markers">
+                            <div class="marker" style="left: calc((5.0 / 7.0) * 100%)"></div>
+                            <div class="marker-label" style="left: calc((5.0 / 7.0) * 100%)">IIB (5.0)</div>
+                            
+                            <div class="marker" style="left: calc((5.65 / 7.0) * 100%)"></div>
+                            <div class="marker-label" style="left: calc((5.65 / 7.0) * 100%)">IIA (5.65)</div>
+                            
+                            <div class="marker" style="left: calc((6.2 / 7.0) * 100%)"></div>
+                            <div class="marker-label" style="left: calc((6.2 / 7.0) * 100%)">Class I (6.2)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 1rem;">Final Subjects Predictor</h2>
+                <div id="sliders-container">
+                    <!-- Sliders generated by JS -->
+                </div>
+
+                <div class="explanation">
+                    <p><strong>How is this calculated?</strong><br>
+                    Adjust the sliders above to see if you can reach the <strong>6.200</strong> threshold required for Honours I. Your WGPA heavily weights later-year subjects based on the UQ engineering rules, so final grades have a significant impact!</p>
+                </div>
+            </div>
+
+            <!-- Transcript Breakdown Card -->
+            <div class="card">
+                <h2>Transcript Breakdown</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Current Grade Points</div>
+                        <div class="stat-value" id="current-points">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Current Weight (Units × YL)</div>
+                        <div class="stat-value" id="current-weight">0</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 1.5rem; font-size: 1rem; color: var(--text-muted);">Completed Courses</h3>
+                <div class="course-list" id="course-list">
+                    <!-- Courses generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
